@@ -57,6 +57,11 @@ export function findPokemon(id: number, locale: Locale = 'fr'): PokemonDetail | 
   return stored ? toDetail(stored, locale) : null
 }
 
+export function findPokedexEntry(id: number, locale: Locale = 'fr'): PokedexEntry | null {
+  const stored = findStored(id)
+  return stored ? toEntry(stored, locale) : null
+}
+
 export const pokemonNameOf = (id: number, locale: Locale = 'fr') => findStored(id)?.[locale] ?? `#${id}`
 
 const pokedexEntries: Partial<Record<Locale, PokedexEntry[]>> = {}

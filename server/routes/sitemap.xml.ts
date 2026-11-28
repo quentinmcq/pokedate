@@ -21,10 +21,15 @@ export default defineEventHandler((event) => {
     staticPage('/duel', '0.6'),
     staticPage('/tournoi', '0.6'),
     staticPage('/qui-est-ce', '0.6'),
+    staticPage(BIRTHDAYS_PAGE, '0.7'),
     staticPage('/mentions-legales', '0.2'),
     ...listPokedexEntries('fr').map((entry, index) => ({
       paths: { fr: pokemonPath(entry), en: `${localePrefix('en')}${pokemonPath(englishEntries[index]!)}` },
       priority: '0.7',
+    })),
+    ...BIRTHDAYS.map((birthday) => ({
+      paths: { fr: birthdayPagePath(birthday, 'fr'), en: birthdayPagePath(birthday, 'en') },
+      priority: '0.6',
     })),
   ]
 

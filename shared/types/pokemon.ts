@@ -66,6 +66,13 @@ export interface PokemonDetail extends Omit<PokedexEntry, 'rarity'> {
   next: PokemonSummary | null
 }
 
+export interface BirthYearPokemon {
+  yearDigit: number
+  exampleYears: number[]
+  pokemon: PokedexEntry
+  bonusPokemon: { year: number; pokemon: PokemonSummary }[]
+}
+
 export interface CalendarDate {
   day: number
   month: number

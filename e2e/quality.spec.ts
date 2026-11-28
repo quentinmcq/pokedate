@@ -11,6 +11,8 @@ const PAGES = [
   '/tirages',
   '/pokemon',
   '/pokemon/133-evoli',
+  '/anniversaire',
+  '/anniversaire/4-avril',
   '/mentions-legales',
   '/qui-est-ce',
 ]

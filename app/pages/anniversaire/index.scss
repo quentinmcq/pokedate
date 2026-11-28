@@ -1,0 +1,48 @@
+@use '../../assets/scss/abstracts/tokens' as *;
+@use '../../assets/scss/abstracts/functions' as *;
+@use '../../assets/scss/abstracts/mixins' as *;
+
+.birthday-months {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: space(4);
+  margin-top: space(4);
+}
+
+.birthday-month {
+  @include surface(2);
+  border-radius: radius('xl');
+  padding: space(4) space(5) space(5);
+
+  h2 {
+    margin: 0 0 space(3);
+    font-size: font-size('lg');
+  }
+
+  &__days {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: space(1);
+    margin: 0;
+    padding: 0;
+
+    a {
+      display: grid;
+      place-items: center;
+      min-height: $tap-target;
+      border-radius: radius('sm');
+      font-family: var(--font-mono), monospace;
+      font-weight: weight('bold');
+      text-decoration: none;
+      transition:
+        background duration('fast'),
+        color duration('fast');
+
+      &:hover {
+        background: color('surface-3');
+        color: color('highlight');
+      }
+    }
+  }
+}

@@ -1,0 +1,201 @@
+@use '../../assets/scss/abstracts/tokens' as *;
+@use '../../assets/scss/abstracts/functions' as *;
+@use '../../assets/scss/abstracts/mixins' as *;
+
+.birthday-intro {
+  text-align: center;
+  padding: space(4) 0 space(2);
+
+  .lead {
+    max-width: 600px;
+    margin-bottom: space(4);
+  }
+}
+
+.birthday-note {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: space(2);
+  max-width: 560px;
+  margin: 0 auto space(4);
+  color: color('text-muted');
+  font-size: font-size('sm');
+  text-align: left;
+
+  .iconify {
+    flex: none;
+    margin-top: 2px;
+    color: color('highlight');
+  }
+}
+
+.birth-years {
+  margin-top: space(6);
+
+  h2 {
+    margin: 0 0 space(4);
+    font-size: font-size('xl');
+    text-align: center;
+  }
+
+  &__list {
+    list-style: none;
+    display: grid;
+    gap: space(3);
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0;
+  }
+}
+
+.birth-year {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: space(2) space(4);
+  @include surface(2);
+  border-radius: radius('lg');
+  padding: space(3) space(4);
+
+  @include bp(phone) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &__years {
+    h3 {
+      margin: 0;
+      font-size: font-size('md');
+    }
+
+    p {
+      margin: 2px 0 0;
+      color: color('text-muted');
+      font-family: var(--font-mono), monospace;
+      font-size: font-size('xs');
+    }
+  }
+
+  &__pokemon {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: space(2) space(3);
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    min-width: 0;
+    min-height: $tap-target;
+    text-decoration: none;
+
+    &:hover b {
+      color: color('highlight');
+    }
+
+    img {
+      flex: none;
+      width: 64px;
+      height: 64px;
+      image-rendering: pixelated;
+    }
+  }
+
+  &__name {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+
+    b {
+      @include truncate;
+      transition: color duration('fast');
+    }
+  }
+
+  &__number {
+    color: color('text-muted');
+    font-family: var(--font-mono), monospace;
+    font-size: font-size('xs');
+  }
+
+  &__bonus {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-start;
+    gap: space(2);
+    margin: 0;
+    padding-top: space(2);
+    border-top: 1px solid color('line');
+    color: color('text-muted');
+    font-size: font-size('sm');
+
+    .iconify {
+      flex: none;
+      margin-top: 3px;
+      color: color('mystic-soft');
+    }
+
+    a {
+      color: color('text');
+    }
+  }
+}
+
+.birthday-form {
+  @include surface(2);
+  max-width: 560px;
+  margin: space(8) auto 0;
+  padding: space(6);
+  border-radius: radius('xl');
+  text-align: center;
+
+  @include bp(phone) {
+    padding: space(5) space(4);
+  }
+
+  h2 {
+    margin: 0 0 space(2);
+    font-size: font-size('xl');
+  }
+
+  > p:not(.field-error) {
+    margin: 0 0 space(5);
+    color: color('text-muted');
+  }
+}
+
+.birthday-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: space(3);
+  margin-top: space(8);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: space(2);
+    min-height: $tap-target;
+    @include surface(2);
+    border-radius: radius('pill');
+    padding: space(2) space(4);
+    text-decoration: none;
+    font-weight: weight('semibold');
+    transition: border-color duration('base');
+
+    &:hover {
+      border-color: color('highlight');
+    }
+  }
+
+  &__all {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+    color: color('text-muted');
+  }
+}
