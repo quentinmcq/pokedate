@@ -6,6 +6,31 @@
   padding: space(8) 0 space(2);
 }
 
+.breadcrumb {
+  font-size: font-size('sm');
+  color: color('text-muted');
+  margin: space(4) 0 space(5);
+
+  ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(2);
+    padding: 0;
+    margin: 0;
+  }
+
+  li + li::before {
+    content: '›';
+    margin-right: space(2);
+    color: color('text-subtle');
+  }
+
+  a {
+    color: color('text-muted');
+  }
+}
+
 .chip-list {
   display: flex;
   gap: space(2);

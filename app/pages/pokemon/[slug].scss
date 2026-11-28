@@ -2,31 +2,6 @@
 @use '../../assets/scss/abstracts/functions' as *;
 @use '../../assets/scss/abstracts/mixins' as *;
 
-.breadcrumb {
-  font-size: font-size('sm');
-  color: color('text-muted');
-  margin: space(4) 0 space(5);
-
-  ol {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: space(2);
-    padding: 0;
-    margin: 0;
-  }
-
-  li + li::before {
-    content: '›';
-    margin-right: space(2);
-    color: color('text-subtle');
-  }
-
-  a {
-    color: color('text-muted');
-  }
-}
-
 .pager {
   display: flex;
   justify-content: space-between;

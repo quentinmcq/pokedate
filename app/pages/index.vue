@@ -23,12 +23,10 @@ const revealCount = ref(0)
 const resultSection = useTemplateRef<HTMLElement>('resultSection')
 const scrollToResult = useScrollToResult(resultSection)
 
-const DATE_FIELD_NAMES = { day: 'jour', month: 'mois', year: 'annee' } as const
-
 const submittedWithoutJavaScript = parseDateFieldValue({
-  day: String(route.query[DATE_FIELD_NAMES.day] ?? ''),
-  month: String(route.query[DATE_FIELD_NAMES.month] ?? ''),
-  year: String(route.query[DATE_FIELD_NAMES.year] ?? ''),
+  day: String(route.query[HOME_DATE_FIELD_NAMES.day] ?? ''),
+  month: String(route.query[HOME_DATE_FIELD_NAMES.month] ?? ''),
+  year: String(route.query[HOME_DATE_FIELD_NAMES.year] ?? ''),
 })
 
 if (submittedWithoutJavaScript.ok)
@@ -164,7 +162,7 @@ usePageSeo({
         :legend="t('home.dateLegend')"
         error-id="date-error"
         :invalid-part="invalidDatePart"
-        :field-names="DATE_FIELD_NAMES"
+        :field-names="HOME_DATE_FIELD_NAMES"
       />
       <p id="date-error" class="field-error" role="alert">
         {{ formError ? t(formError.key, formError.params ?? {}) : '' }}
