@@ -9,6 +9,9 @@ export const TRACKED_EVENTS = [
   'publish',
   'install',
   'pokebrawl',
+  'quiz-play',
+  'quiz-solve',
+  'quiz-share',
 ] as const
 
 export type TrackedEvent = (typeof TRACKED_EVENTS)[number]

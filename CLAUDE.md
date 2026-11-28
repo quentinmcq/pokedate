@@ -39,7 +39,7 @@ Nuxt 4 rendu côté serveur sur Cloudflare Workers, Bun, SCSS, Nuxt Icon (Lucide
 - Design system dans `app/assets/scss/abstracts` : utiliser les fonctions `color()`, `space()`, `radius()`…
   plutôt que des valeurs en dur.
 - Composants rangés par domaine (`components/layout`, `home`, `pokemon`, `pokedex`, `date`, `challenge`, `duel`,
-  `draws`, `ui`) ; `pathPrefix: false` garde le nom du fichier comme nom de composant (`<PokemonCard>`, pas
+  `draws`, `quiz`, `ui`) ; `pathPrefix: false` garde le nom du fichier comme nom de composant (`<PokemonCard>`, pas
   `<PokemonPokemonCard>`).
 - Styles : un fichier `.scss` à côté de chaque `.vue` (`PokemonCard.vue` + `PokemonCard.scss`), chargé en
   `<style scoped lang="scss" src="./PokemonCard.scss">`. N'importer que les modules utilisés

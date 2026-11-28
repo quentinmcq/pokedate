@@ -12,6 +12,7 @@ const PAGES = [
   '/pokemon',
   '/pokemon/133-evoli',
   '/mentions-legales',
+  '/qui-est-ce',
 ]
 
 test.describe('Sécurité', { tag: '@server' }, () => {

@@ -20,6 +20,9 @@ const EVENT_LABELS: Record<TrackedEvent, string> = {
   publish: 'Tirages publiés',
   install: 'Installations de l’appli',
   pokebrawl: 'Clics vers PokéBrawl',
+  'quiz-play': 'Qui est-ce ? du jour commencés',
+  'quiz-solve': 'Qui est-ce ? du jour trouvés',
+  'quiz-share': 'Résultats du Qui est-ce ? partagés',
 }
 
 const QUERY_ATTEMPTS = 3

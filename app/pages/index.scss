@@ -68,6 +68,11 @@
   }
 }
 
+.daily-quiz {
+  max-width: 560px;
+  margin: space(4) auto 0;
+}
+
 .result-error {
   display: flex;
   flex-direction: column;

@@ -20,6 +20,7 @@ export default defineEventHandler((event) => {
     staticPage('/pokemon', '0.8'),
     staticPage('/duel', '0.6'),
     staticPage('/tournoi', '0.6'),
+    staticPage('/qui-est-ce', '0.6'),
     staticPage('/mentions-legales', '0.2'),
     ...listPokedexEntries('fr').map((entry, index) => ({
       paths: { fr: pokemonPath(entry), en: `${localePrefix('en')}${pokemonPath(englishEntries[index]!)}` },

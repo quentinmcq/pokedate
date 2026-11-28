@@ -8,6 +8,7 @@ export const ENGLISH_PAGE_PATHS = {
   tournoi: '/tournament',
   tirages: '/draws',
   'mentions-legales': '/legal-notice',
+  'qui-est-ce': '/whos-that-pokemon',
 } as const
 
 export const localePrefix = (locale: Locale) => (locale === DEFAULT_LOCALE ? '' : `/${locale}`)

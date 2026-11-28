@@ -1,0 +1,178 @@
+@use '../assets/scss/abstracts/functions' as *;
+@use '../assets/scss/abstracts/mixins' as *;
+
+.quiz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  &__hero {
+    padding-bottom: 0;
+  }
+
+  &__day {
+    @include eyebrow;
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+    margin: space(3) 0 0;
+  }
+
+  &__play,
+  &__result,
+  &__guesses {
+    width: 100%;
+    max-width: 480px;
+  }
+
+  &__attempts {
+    margin: 0 0 space(3);
+    color: color('text-muted');
+    font-weight: weight('semibold');
+  }
+
+  &__hints {
+    margin-top: space(4);
+    padding: space(4);
+    border-radius: radius('lg');
+    @include surface(1);
+
+    h2 {
+      font-size: font-size('md');
+      margin: 0 0 space(2);
+    }
+
+    ol {
+      margin: 0;
+      padding-left: space(5);
+      text-align: left;
+      display: grid;
+      gap: space(1);
+    }
+  }
+
+  &__cry {
+    @include reset-button;
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+    min-height: 32px;
+  }
+
+  &__result {
+    padding: space(5) space(4);
+    border-radius: radius('xl');
+    border: 1px solid color('mystic');
+    background: color('surface-1');
+    animation: rise 0.5s backwards;
+
+    h2 {
+      margin: 0 0 space(2);
+    }
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: space(2);
+    margin: space(4) 0;
+
+    @include bp(phone) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    div {
+      padding: space(2);
+      border-radius: radius('md');
+      background: color('surface-2');
+    }
+
+    dt {
+      @include eyebrow;
+    }
+
+    dd {
+      margin: space(1) 0 0;
+      font-size: font-size('xl');
+      font-weight: weight('black');
+      color: color('highlight');
+    }
+  }
+
+  &__guesses {
+    margin-top: space(6);
+
+    h2 {
+      font-size: font-size('md');
+      margin: 0 0 space(2);
+    }
+
+    ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: space(2);
+    }
+  }
+
+  &__guess {
+    display: flex;
+    align-items: center;
+    gap: space(3);
+    padding: space(1) space(3);
+    border-radius: radius('md');
+    border: 1px solid color('line');
+    background: color('surface-1');
+    text-align: left;
+
+    img {
+      width: 40px;
+      height: 40px;
+      image-rendering: pixelated;
+    }
+
+    &--right {
+      border-color: color('success');
+    }
+
+    &--close {
+      border-color: color('highlight');
+    }
+  }
+
+  &__guess-name {
+    flex: 1;
+    font-weight: weight('bold');
+  }
+
+  &__verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+    font-size: font-size('sm');
+    color: color('text-muted');
+
+    .quiz__guess--right & {
+      color: color('success');
+    }
+
+    .quiz__guess--close & {
+      color: color('highlight');
+    }
+  }
+}
+
+.result-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: space(3);
+  max-width: 420px;
+  padding: space(5) space(4);
+  border: 1px solid color('line');
+  border-radius: radius('lg');
+  background: color('surface-1');
+  color: color('text-muted');
+}

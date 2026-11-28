@@ -34,6 +34,10 @@
     font-size: font-size('sm');
   }
 
+  &--silhouette img {
+    filter: brightness(0) drop-shadow(0 0 8px #b9a6ff);
+  }
+
   &--top {
     margin: 0 0 space(5);
     animation-delay: 0s;

@@ -73,6 +73,14 @@ const formattedToday = computed(() => {
   return `${padNumber(day)}/${padNumber(month)}/${year}`
 })
 
+const dailyQuiz = useDailyQuiz()
+onMounted(dailyQuiz.loadQuizRecord)
+const dailyQuizText = computed(() => {
+  if (!dailyQuiz.isFinished.value) return t('quiz.bannerText', { max: QUIZ_MAX_ATTEMPTS })
+  if (!dailyQuiz.isSolved.value) return t('quiz.bannerFailed')
+  return t('quiz.bannerSolved', { count: dailyQuiz.streak.value }, dailyQuiz.streak.value)
+})
+
 const isNewDiscovery = ref(false)
 
 // Only a reveal made on this page, or a date link just opened, plays the animation: coming back from another tab
@@ -243,6 +251,18 @@ usePageSeo({
           number: pokemonOfTheDay.id,
         })
       }}
+    </HighlightBanner>
+
+    <HighlightBanner
+      v-if="!selectedDate"
+      class="daily-quiz"
+      to="/qui-est-ce"
+      :image-src="artworkUrl(dailyQuiz.answerId.value)"
+      icon="lucide:circle-help"
+      :title="t('quiz.bannerTitle')"
+      silhouette
+    >
+      {{ dailyQuizText }}
     </HighlightBanner>
 
     <HomeGuide />
