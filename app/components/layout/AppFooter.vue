@@ -12,6 +12,7 @@ const trackEvent = useTrackEvent()
         <NuxtLinkLocale to="/duel">{{ t('footer.duel') }}</NuxtLinkLocale>
         <NuxtLinkLocale to="/tournoi">{{ t('footer.tournament') }}</NuxtLinkLocale>
         <NuxtLinkLocale to="/pokemon">{{ t('footer.allPokemon') }}</NuxtLinkLocale>
+        <NuxtLinkLocale :to="BIRTHDAYS_PAGE">{{ t('footer.birthdays') }}</NuxtLinkLocale>
         <NuxtLinkLocale to="/qui-est-ce">{{ t('footer.quiz') }}</NuxtLinkLocale>
         <NuxtLinkLocale to="/tirages">{{ t('footer.draws') }}</NuxtLinkLocale>
         <NuxtLinkLocale to="/mentions-legales">{{ t('footer.legal') }}</NuxtLinkLocale>

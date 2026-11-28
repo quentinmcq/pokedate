@@ -63,14 +63,23 @@ test.describe('Pokémon par anniversaire', () => {
     await expect(bonus.getByRole('link', { name: 'Vert-de-Fer' })).toHaveAttribute('href', '/pokemon/1010-vert-de-fer')
   })
 
-  test('liste les 366 jours de l’année', async ({ page }) => {
-    await gotoHydrated(page, '/anniversaire')
+  test('liste les 366 jours depuis le pied de page', async ({ page }) => {
+    await gotoHydrated(page, '/')
+    await page.getByRole('contentinfo').getByRole('link', { name: 'Pokémon par anniversaire' }).click()
+    await expect(page).toHaveURL('/anniversaire')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Quel Pokémon es-tu')
     await expect(page.locator('.birthday-month h2')).toHaveCount(12)
     await expect(page.locator('.birthday-month h2').first()).toHaveText('Janvier')
     await expect(page.locator('.birthday-month a')).toHaveCount(366)
     await page.getByRole('link', { name: '17 octobre' }).click()
     await expect(page).toHaveURL('/anniversaire/17-octobre')
+  })
+
+  test('relie les exemples de dates d’une fiche à leur jour', async ({ page }) => {
+    await gotoHydrated(page, '/pokemon/25-pikachu')
+    await page.getByRole('link', { name: '20/02/1995' }).click()
+    await expect(page).toHaveURL('/anniversaire/20-fevrier')
+    await expect(page.locator('.birth-year').nth(5)).toContainText('Pikachu')
   })
 })
 

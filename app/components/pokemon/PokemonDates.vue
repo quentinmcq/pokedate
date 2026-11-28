@@ -39,7 +39,8 @@ const yearChoices = computed(() => {
 
 const nextDate = computed(() => nextDateForPokemon(props.pokemonId, props.today))
 const isToday = computed(() => !!nextDate.value && toIsoDate(nextDate.value) === toIsoDate(props.today))
-const examples = computed(() => exampleDatesForPokemon(props.pokemonId).map(shortDate).join(' · '))
+const examples = computed(() => exampleDatesForPokemon(props.pokemonId))
+const { birthdayLink } = useBirthdayLabels()
 </script>
 
 <template>
@@ -80,7 +81,12 @@ const examples = computed(() => exampleDatesForPokemon(props.pokemonId).map(shor
       </div>
       <div class="pokemon-dates__fact">
         <dt>{{ t('dates.examples') }}</dt>
-        <dd>{{ examples }}</dd>
+        <dd>
+          <template v-for="(example, index) in examples" :key="toIsoDate(example)"
+            ><template v-if="index > 0"> · </template
+            ><NuxtLink :to="birthdayLink(example)">{{ shortDate(example) }}</NuxtLink></template
+          >
+        </dd>
       </div>
     </dl>
     <NuxtLinkLocale to="/" class="btn btn--ghost btn--sm">{{ t('dates.tryYours') }}</NuxtLinkLocale>
