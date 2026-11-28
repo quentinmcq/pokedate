@@ -10,7 +10,7 @@ export interface DateDigits {
 const MAX_DAY = 31
 const MAX_MONTH = 12
 const DAYS_SEARCHED = 366 * 30
-const EXAMPLE_BIRTH_YEARS = { first: 1980, last: 2020 }
+export const EXAMPLE_BIRTH_YEARS = { first: 1980, last: 2020 }
 
 export const isMirrorOnlyPokemon = (id: number) => id > LAST_DATE_POKEMON_ID
 
