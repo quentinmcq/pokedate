@@ -8,8 +8,10 @@ export default defineEventHandler(async (event) => {
   const { DB } = cloudflareBindings(event)
   if (!DB) return { weekCount: 0 }
 
-  const row = await DB.prepare('SELECT COUNT(*) AS total FROM draws WHERE pokemon_id = ? AND created_at >= ?')
-    .bind(pokemonId, Date.now() - WEEK_MS)
-    .first<{ total: number }>()
-  return { weekCount: row?.total ?? 0 }
+  return cachedCounter(event, revealsCachePath(pokemonId), async () => {
+    const row = await DB.prepare('SELECT COUNT(*) AS total FROM draws WHERE pokemon_id = ? AND created_at >= ?')
+      .bind(pokemonId, Date.now() - WEEK_MS)
+      .first<{ total: number }>()
+    return { weekCount: row?.total ?? 0 }
+  })
 })

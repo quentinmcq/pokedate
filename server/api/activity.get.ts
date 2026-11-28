@@ -1,13 +1,17 @@
-import type { DrawsActivity } from '#shared/types/pokemon'
+import type { DrawsActivity, Locale } from '#shared/types/pokemon'
+import type { D1Database } from '../utils/cloudflareBindings'
 
 const DAYS_IN_WEEK = 7
 const FAVOURITE_MIN_DRAWS = 2
 
-export default defineEventHandler(async (event): Promise<DrawsActivity> => {
-  setResponseHeader(event, 'cache-control', 'public, max-age=60')
+export default defineEventHandler(async (event) => {
   const { DB } = cloudflareBindings(event)
   if (!DB) throw createError({ statusCode: 503, message: "L'activité du jour est indisponible pour le moment." })
+  const locale = requestLocale(event)
+  return cachedCounter(event, activityCachePath(locale), () => readActivity(DB, locale))
+})
 
+async function readActivity(DB: D1Database, locale: Locale): Promise<DrawsActivity> {
   const todayTotals = await DB.prepare(
     'SELECT COUNT(*) AS reveals, COALESCE(SUM(shiny), 0) AS shiny FROM draws WHERE created_at >= ?',
   )
@@ -20,7 +24,7 @@ export default defineEventHandler(async (event): Promise<DrawsActivity> => {
     .bind(Date.now() - DAYS_IN_WEEK * 24 * 60 * 60 * 1000, FAVOURITE_MIN_DRAWS)
     .first<{ pokemon_id: number; total: number }>()
 
-  const favouritePokemon = weekFavourite ? findPokemon(weekFavourite.pokemon_id, requestLocale(event)) : null
+  const favouritePokemon = weekFavourite ? findPokemon(weekFavourite.pokemon_id, locale) : null
   return {
     todayReveals: todayTotals?.reveals ?? 0,
     todayShiny: todayTotals?.shiny ?? 0,
@@ -29,4 +33,4 @@ export default defineEventHandler(async (event): Promise<DrawsActivity> => {
         ? { id: favouritePokemon.id, name: favouritePokemon.name, count: weekFavourite.total }
         : null,
   }
-})
+}

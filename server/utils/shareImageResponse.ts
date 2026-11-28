@@ -3,17 +3,10 @@ import type { ShareImageComposition } from './shareImageComposer'
 
 const ONE_WEEK = 60 * 60 * 24 * 7
 
-interface EdgeCache {
-  match: (request: Request) => Promise<Response | undefined>
-  put: (request: Request, response: Response) => Promise<void>
-}
-
 function redirectToFallback(event: H3Event, fallbackPath: string) {
   setResponseHeader(event, 'cache-control', 'no-store')
   return sendRedirect(event, fallbackPath, 302)
 }
-
-const edgeCache = () => (globalThis as { caches?: { default?: EdgeCache } }).caches?.default
 
 // Composing an image costs one of the free plan's monthly transformations: each result is kept in the
 // edge cache, and a refused or failed composition (rate limit, quota reached) falls back to the winner's

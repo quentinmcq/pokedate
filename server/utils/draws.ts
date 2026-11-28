@@ -83,12 +83,13 @@ export async function renameDraw(db: D1Database, drawId: number, editToken: stri
   return meta.changes > 0
 }
 
+// Returns the removed draw's Pokémon, or null when the draw was already gone or the token is wrong.
 export async function removeDraw(db: D1Database, drawId: number, editToken: string) {
-  const { meta } = await db
-    .prepare('DELETE FROM draws WHERE id = ? AND edit_token_hash = ?')
+  const row = await db
+    .prepare('DELETE FROM draws WHERE id = ? AND edit_token_hash = ? RETURNING pokemon_id')
     .bind(drawId, await hashEditToken(editToken))
-    .run()
-  return meta.changes > 0
+    .first<{ pokemon_id: number }>()
+  return row?.pokemon_id ?? null
 }
 
 export const purgeExpiredDraws = (db: D1Database, now = Date.now()) => pruneStatement(db, now).run()

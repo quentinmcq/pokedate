@@ -4,6 +4,7 @@ export default defineEventHandler(async (event) => {
   const { drawId, editToken } = readEditRequest(event, { editToken: getRequestHeader(event, 'x-edit-token') })
   await assertWithinRateLimit(event, cloudflareBindings(event).EVENT_RATE_LIMITER)
 
-  await removeDraw(DB, drawId, editToken)
+  const removedPokemonId = await removeDraw(DB, drawId, editToken)
+  if (removedPokemonId) forgetCachedCounters(event, countersOfPokemonDraw(removedPokemonId))
   return sendNoContent(event)
 })

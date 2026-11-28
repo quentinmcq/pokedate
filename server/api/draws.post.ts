@@ -16,6 +16,8 @@ export default defineEventHandler(async (event) => {
   await assertWithinRateLimit(event, cloudflareBindings(event).PUBLISH_RATE_LIMITER)
   const nickname = await readAllowedNickname(DB, body?.nickname)
 
+  const published = await publishDraw(DB, { pokemonId, shiny: body?.shiny === true, bonusPokemonId, nickname })
+  forgetCachedCounters(event, countersOfPokemonDraw(pokemonId))
   setResponseStatus(event, 201)
-  return publishDraw(DB, { pokemonId, shiny: body?.shiny === true, bonusPokemonId, nickname })
+  return published
 })
