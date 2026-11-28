@@ -100,6 +100,8 @@ export default defineNuxtConfig({
     removeLoggers: false,
     // The in-memory limiter is per isolate on Workers: rate limiting belongs to Cloudflare.
     rateLimiter: false,
+    // Nothing reads the site or its API from another origin: no Access-Control-Allow-Origin header.
+    corsHandler: false,
     // Vue already escapes rendered text; the validator would reject legitimate player names.
     xssValidator: false,
     headers: {
@@ -152,9 +154,10 @@ export default defineNuxtConfig({
 
   hooks: {
     // nuxt-security registers these handlers even when disabled; dropping them keeps the xss
-    // library and two no-op middlewares out of the Worker.
+    // library and three no-op middlewares out of the Worker.
     'nitro:config'(nitroConfig) {
-      const disabledSecurityHandlers = /nuxt-security\/dist\/runtime\/server\/middleware\/(xssValidator|rateLimiter)/
+      const disabledSecurityHandlers =
+        /nuxt-security\/dist\/runtime\/server\/middleware\/(xssValidator|rateLimiter|corsHandler)/
       nitroConfig.handlers = nitroConfig.handlers?.filter(
         (handler) => !disabledSecurityHandlers.test(handler?.handler ?? ''),
       )
