@@ -118,7 +118,9 @@ export default defineNuxtConfig({
         'object-src': ["'none'"],
         'script-src': ["'self'", 'https://static.cloudflareinsights.com', "'strict-dynamic'", "'nonce-{{nonce}}'"],
         'script-src-attr': ["'none'"],
-        'style-src': ["'self'", "'unsafe-inline'"],
+        // <style> tags carry the nonce; only style attributes (page accent, Vue bindings) stay inline.
+        'style-src': ["'self'", "'nonce-{{nonce}}'"],
+        'style-src-attr': ["'unsafe-inline'"],
         'upgrade-insecure-requests': true,
       },
       crossOriginEmbedderPolicy: false,

@@ -19,6 +19,7 @@ test.describe('Sécurité', { tag: '@server' }, () => {
     const headers = (await request.get('/')).headers()
     expect(headers['content-security-policy']).toContain("frame-ancestors 'none'")
     expect(headers['content-security-policy']).toMatch(/script-src [^;]*'nonce-/)
+    expect(headers['content-security-policy']).toMatch(/style-src 'self' 'nonce-[^']+';/)
     expect(headers['x-content-type-options']).toBe('nosniff')
     expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin')
     expect(headers['strict-transport-security']).toContain('max-age=31536000')
