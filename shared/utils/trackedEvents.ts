@@ -12,6 +12,10 @@ export const TRACKED_EVENTS = [
   'quiz-play',
   'quiz-solve',
   'quiz-share',
+  // Once per browser session, and whether the browser had come on an earlier day.
+  'visit',
+  'visit-new',
+  'visit-returning',
 ] as const
 
 export type TrackedEvent = (typeof TRACKED_EVENTS)[number]

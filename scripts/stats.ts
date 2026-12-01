@@ -23,6 +23,9 @@ const EVENT_LABELS: Record<TrackedEvent, string> = {
   'quiz-play': 'Qui est-ce ? du jour commencés',
   'quiz-solve': 'Qui est-ce ? du jour trouvés',
   'quiz-share': 'Résultats du Qui est-ce ? partagés',
+  visit: 'Visites (hors stats désactivées)',
+  'visit-new': '  premier jour sur le site',
+  'visit-returning': '  revenus un autre jour',
 }
 
 const QUERY_ATTEMPTS = 3
@@ -49,7 +52,11 @@ const totals = queryDatabase<{ name: TrackedEvent; total: number }>(
   `SELECT name, SUM(count) AS total FROM event_counts WHERE day >= ${since} GROUP BY name ORDER BY total DESC`,
 )
 const perDay = queryDatabase<{ day: string; total: number }>(
-  `SELECT day, SUM(count) AS total FROM event_counts WHERE day >= ${since} GROUP BY day ORDER BY day`,
+  `SELECT day, SUM(count) AS total FROM event_counts WHERE day >= ${since} AND name NOT LIKE 'visit%' GROUP BY day ORDER BY day`,
+)
+
+const visitsPerDay = queryDatabase<{ day: string; visits: number; returning: number }>(
+  `SELECT day, SUM(CASE WHEN name = 'visit' THEN count ELSE 0 END) AS visits, SUM(CASE WHEN name = 'visit-returning' THEN count ELSE 0 END) AS returning FROM event_counts WHERE day >= ${since} AND name IN ('visit', 'visit-returning') GROUP BY day ORDER BY day`,
 )
 
 const topPokemon = queryDatabase<{ pokemon_id: number; total: number; shiny: number }>(
@@ -66,6 +73,11 @@ for (const { name, total } of totals) console.info(`${String(total).padStart(6)}
 if (perDay.length) {
   console.info('\nPar jour (toutes actions)')
   for (const { day, total } of perDay) console.info(`  ${day}  ${'█'.repeat(Math.min(total, 60))} ${total}`)
+}
+if (visitsPerDay.length) {
+  console.info('\nVisites par jour (dont revenus un autre jour)')
+  for (const { day, visits, returning } of visitsPerDay)
+    console.info(`  ${day}  ${String(visits).padStart(5)}  (${returning})`)
 }
 if (topPokemon.length) {
   console.info('\nPokémon les plus révélés (publiés ou non, révélations répétées comprises)')
