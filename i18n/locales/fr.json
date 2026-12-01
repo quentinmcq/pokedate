@@ -602,6 +602,15 @@
     "bannerTitle": "Qui est-ce ? Le Pokémon mystère du jour",
     "bannerText": "Devine le Pokémon caché derrière cette silhouette, en {max} essais.",
     "bannerSolved": "Trouvé aujourd'hui ! Série : {count} jour. Reviens demain. | Trouvé aujourd'hui ! Série : {count} jour. Reviens demain. | Trouvé aujourd'hui ! Série : {count} jours. Reviens demain.",
-    "bannerFailed": "Raté aujourd'hui. Retente ta chance demain avec un nouveau Pokémon."
+    "bannerFailed": "Raté aujourd'hui. Retente ta chance demain avec un nouveau Pokémon.",
+    "remindMe": "Me rappeler le prochain Qui est-ce ?",
+    "stopReminder": "Ne plus me rappeler le Qui est-ce ?",
+    "reminderOn": "C'est noté : rappel demain vers cette heure-ci, si tu n'as pas encore joué.",
+    "reminderOff": "Rappel désactivé.",
+    "reminderBlocked": "Les notifications sont bloquées pour ce site : autorise-les dans les réglages du navigateur.",
+    "reminderFailed": "Rappel impossible pour le moment, réessaie plus tard.",
+    "reminderTitle": "Qui est-ce ? · PokéDate",
+    "reminderBody": "Un nouveau Pokémon mystère t'attend : devine-le en 6 essais !",
+    "reminderStreakBody": "🔥 {count} jour d'affilée : trouve le Pokémon mystère du jour pour garder ta série ! | 🔥 {count} jours d'affilée : trouve le Pokémon mystère du jour pour garder ta série !"
   }
 }

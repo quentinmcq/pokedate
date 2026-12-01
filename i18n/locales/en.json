@@ -602,6 +602,15 @@
     "bannerTitle": "Who's that Pokémon? Today's mystery",
     "bannerText": "Guess the Pokémon hiding behind this silhouette, in {max} tries.",
     "bannerSolved": "Found today! {count}-day streak. Come back tomorrow. | Found today! {count}-day streak. Come back tomorrow. | Found today! {count}-day streak. Come back tomorrow.",
-    "bannerFailed": "Missed today. Try again tomorrow with a new Pokémon."
+    "bannerFailed": "Missed today. Try again tomorrow with a new Pokémon.",
+    "remindMe": "Remind me of the next Who's that Pokémon?",
+    "stopReminder": "Stop reminding me",
+    "reminderOn": "Done: you'll be reminded tomorrow around this time, unless you've already played.",
+    "reminderOff": "Reminder turned off.",
+    "reminderBlocked": "Notifications are blocked for this site: allow them in your browser settings.",
+    "reminderFailed": "The reminder can't be set right now, try again later.",
+    "reminderTitle": "Who's that Pokémon? · PokéDate",
+    "reminderBody": "A new mystery Pokémon awaits: guess it in 6 tries!",
+    "reminderStreakBody": "🔥 {count} day in a row: find today's mystery Pokémon to keep your streak! | 🔥 {count} days in a row: find today's mystery Pokémon to keep your streak!"
   }
 }

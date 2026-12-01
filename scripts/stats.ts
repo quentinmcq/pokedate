@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { StoredPokedex } from '../server/data/storedPokedex'
-import type { TrackedEvent } from '../shared/utils/trackedEvents'
+import type { ServerCountedEvent, TrackedEvent } from '../shared/utils/trackedEvents'
 
 const DEFAULT_DAYS = 7
 const TOP_POKEMON_SHOWN = 10
@@ -26,7 +26,12 @@ const EVENT_LABELS: Record<TrackedEvent, string> = {
   visit: 'Visites (hors stats désactivées)',
   'visit-new': '  premier jour sur le site',
   'visit-returning': '  revenus un autre jour',
+  'reminder-on': 'Rappels du Qui est-ce ? activés',
+  'reminder-off': 'Rappels du Qui est-ce ? désactivés',
+  'reminder-open': 'Rappels du Qui est-ce ? ouverts',
 }
+// Counted by the Worker itself, never sent by the app.
+const SERVER_EVENT_LABELS: Record<ServerCountedEvent, string> = { 'reminder-sent': 'Rappels du Qui est-ce ? envoyés' }
 
 const QUERY_ATTEMPTS = 3
 
@@ -52,7 +57,7 @@ const totals = queryDatabase<{ name: TrackedEvent; total: number }>(
   `SELECT name, SUM(count) AS total FROM event_counts WHERE day >= ${since} GROUP BY name ORDER BY total DESC`,
 )
 const perDay = queryDatabase<{ day: string; total: number }>(
-  `SELECT day, SUM(count) AS total FROM event_counts WHERE day >= ${since} AND name NOT LIKE 'visit%' GROUP BY day ORDER BY day`,
+  `SELECT day, SUM(count) AS total FROM event_counts WHERE day >= ${since} AND name NOT LIKE 'visit%' AND name NOT LIKE 'reminder%' GROUP BY day ORDER BY day`,
 )
 
 const visitsPerDay = queryDatabase<{ day: string; visits: number; returning: number }>(
@@ -69,7 +74,9 @@ const pokemonName = (id: number) => pokedex.pokemon[id - 1]?.fr ?? `#${id}`
 
 console.info(`\nPokéDate, ${days} derniers jours\n`)
 if (!totals.length) console.info('Aucune action enregistrée pour l’instant.')
-for (const { name, total } of totals) console.info(`${String(total).padStart(6)}  ${EVENT_LABELS[name] ?? name}`)
+const labelOf = (name: string) =>
+  EVENT_LABELS[name as TrackedEvent] ?? SERVER_EVENT_LABELS[name as ServerCountedEvent] ?? name
+for (const { name, total } of totals) console.info(`${String(total).padStart(6)}  ${labelOf(name)}`)
 if (perDay.length) {
   console.info('\nPar jour (toutes actions)')
   for (const { day, total } of perDay) console.info(`  ${day}  ${'█'.repeat(Math.min(total, 60))} ${total}`)

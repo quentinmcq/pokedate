@@ -194,6 +194,6 @@ export default defineNuxtConfig({
   nitro: {
     preset: 'cloudflare_module',
     experimental: { tasks: true },
-    scheduledTasks: { '0 4 * * *': ['draws:purge'] },
+    scheduledTasks: { '0 4 * * *': ['draws:purge'], '*/10 * * * *': ['reminders:send'] },
   },
 })

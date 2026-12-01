@@ -1,4 +1,4 @@
-import type { TrackedEvent } from '#shared/utils/trackedEvents'
+import type { ServerCountedEvent, TrackedEvent } from '#shared/utils/trackedEvents'
 import type { D1Database } from './cloudflareBindings'
 
 export const todayInParisIso = () => toIsoDate(todayInTimeZone('Europe/Paris'))
@@ -12,13 +12,21 @@ export function startOfParisDay(now = new Date()) {
   return Date.parse(`${toIsoDate(todayInTimeZone('Europe/Paris', now))}T00:00:00Z`) - offsetHours * 60 * 60 * 1000
 }
 
-export const incrementEventCount = (db: D1Database, name: TrackedEvent, day = todayInParisIso()) =>
+export const addToEventCount = (
+  db: D1Database,
+  name: TrackedEvent | ServerCountedEvent,
+  count: number,
+  day = todayInParisIso(),
+) =>
   db
     .prepare(
-      'INSERT INTO event_counts (day, name, count) VALUES (?, ?, 1) ON CONFLICT (day, name) DO UPDATE SET count = count + 1',
+      'INSERT INTO event_counts (day, name, count) VALUES (?, ?, ?) ON CONFLICT (day, name) DO UPDATE SET count = count + excluded.count',
     )
-    .bind(day, name)
+    .bind(day, name, count)
     .run()
+
+export const incrementEventCount = (db: D1Database, name: TrackedEvent, day = todayInParisIso()) =>
+  addToEventCount(db, name, 1, day)
 
 export const incrementPokemonRevealCount = (
   db: D1Database,

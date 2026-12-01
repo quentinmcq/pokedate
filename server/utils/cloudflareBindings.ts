@@ -28,6 +28,8 @@ export interface PokedateBindings {
   PUBLISH_RATE_LIMITER?: RateLimiter
   EVENT_RATE_LIMITER?: RateLimiter
   SHARE_IMAGE_RATE_LIMITER?: RateLimiter
+  /** The private VAPID key, as a JWK: without it, no reminder is sent. */
+  VAPID_PRIVATE_KEY?: string
 }
 
 type ContextWithCloudflare = { cloudflare?: { env?: PokedateBindings } }

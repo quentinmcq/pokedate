@@ -52,5 +52,12 @@ Nuxt 4 rendu côté serveur sur Cloudflare Workers, Bun, SCSS, Nuxt Icon (Lucide
   Le serveur n'enregistre que les tirages publiés (pseudo, Pokémon, heure) dans D1, 7 jours au plus : ajoutés
   automatiquement depuis l'accueil, retirables et désactivables depuis la fiche (clé de modification gardée dans le navigateur).
 - Vue reste en 3.5.x tant que Nuxt n'accepte pas Vue 3.6 (sinon deux copies de Vue sont installées).
+- Rappel du Qui est-ce ? du jour (`useDailyReminder`, `server/api/reminder*`, tâche `reminders:send` toutes les
+  10 minutes, table D1 `reminders`) : notification Web Push le lendemain, à l'heure où le joueur l'a demandée ou a
+  joué, sauf s'il a déjà joué ce jour-là. Push vide signé VAPID (clé publique dans `shared/utils/reminder.ts`, clé
+  privée en secret `VAPID_PRIVATE_KEY` du Worker, au format JWK) ; le texte vient de l'appli, rangé dans le cache
+  `reminder-pokedate` que lit le service worker. Seuls les services de push des navigateurs sont appelés. Les
+  migrations D1 ne sont pas appliquées par la CI : `wrangler d1 migrations apply pokedate --remote` avant de pousser.
+- `bun run stats` : actions, visites (premier jour ou retour) et rappels, depuis `event_counts`.
 - `siteUrl` (`https://pokedate.fr`) alimente les liens canoniques, le sitemap et l'activation de la mesure
   d'audience. `www.pokedate.fr` et l'adresse `workers.dev` redirigent vers lui (`server/utils/canonicalHost.ts`).

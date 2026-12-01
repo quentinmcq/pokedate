@@ -25,7 +25,23 @@ const {
   lazy: true,
 })
 
-onMounted(loadQuizRecord)
+const reminder = useDailyReminder()
+const { showToast } = useToast()
+onMounted(() => {
+  loadQuizRecord()
+  void reminder.refresh()
+})
+
+const REMINDER_TOASTS = {
+  on: 'quiz.reminderOn',
+  off: 'quiz.reminderOff',
+  blocked: 'quiz.reminderBlocked',
+  failed: 'quiz.reminderFailed',
+} as const
+
+async function toggleReminder() {
+  showToast(t(REMINDER_TOASTS[await reminder.toggle()]))
+}
 
 const entriesById = computed(() => new Map((entries.value ?? []).map((entry) => [entry.id, entry])))
 const answer = computed(() => entriesById.value.get(answerId.value))
@@ -99,7 +115,10 @@ function submitGuess(pokemonId: number) {
   guess(pokemonId)
   if (isFirstGuessOfTheDay) trackEvent('quiz-play')
   if (isSolved.value && pokemonId === answerId.value) trackEvent('quiz-solve')
-  if (isFinished.value) recordDiscovery(answerId.value)
+  if (isFinished.value) {
+    recordDiscovery(answerId.value)
+    void reminder.markPlayedToday()
+  }
 }
 
 function shareResult() {
@@ -169,6 +188,16 @@ usePageSeo({
         </NuxtLinkLocale>
       </div>
       <p class="field-hint">{{ t('quiz.comeBack') }}</p>
+      <button
+        v-if="reminder.isAvailable.value"
+        :class="reminder.isOn.value ? 'text-link' : 'btn btn--ghost'"
+        type="button"
+        :disabled="reminder.isBusy.value"
+        @click="toggleReminder"
+      >
+        <Icon :name="reminder.isOn.value ? 'lucide:bell-off' : 'lucide:bell-ring'" aria-hidden="true" />
+        {{ t(reminder.isOn.value ? 'quiz.stopReminder' : 'quiz.remindMe') }}
+      </button>
     </section>
 
     <div v-else-if="isLoaded && entries" class="quiz__play">
