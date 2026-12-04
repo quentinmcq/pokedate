@@ -27,7 +27,7 @@
   "dependencies": {
     "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^2.6.4",
-    "@nuxtjs/i18n": "^10.7.0",
+    "@nuxtjs/i18n": "^10.8.0",
     "nuxt": "^4.7.1",
     "nuxt-security": "^2.7.0",
     "uqr": "0.1.3",
