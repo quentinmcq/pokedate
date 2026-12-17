@@ -16,7 +16,7 @@
       },
       "devDependencies": {
         "@axe-core/playwright": "^4.14.1",
-        "@iconify-json/lucide": "^1.2.166",
+        "@iconify-json/lucide": "^1.2.167",
         "@nuxt/test-utils": "^4.5.0",
         "@playwright/test": "^1.66.0",
         "@types/node": "^26.6.12",
@@ -183,7 +183,7 @@
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
-    "@iconify-json/lucide": ["@iconify-json/lucide@1.2.166", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-PTGV6/FqmU+9aNHZJpsSnoNqFgOa65B3q2M4zdjWMyoVKi0FhxPev268OeK2jpWDLYM2cfdxIEsAVBYRDIt6Qg=="],
+    "@iconify-json/lucide": ["@iconify-json/lucide@1.2.167", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-fuH9gYJXaLN8TcoyhrOg4jhkHaXE0IpneKZ5mNeuXgNPkmGNY1x9qopmC1h04cNS9WfXYdWFVZsnypVg3cM/2A=="],
 
     "@iconify/collections": ["@iconify/collections@1.0.776", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-RLTwSLPYVevLIlOkQ5iQVr8aXklVR0YYobIlDk3mXaanjDqDeenBV0Ir8Izkixahwr4Xw2XIj97D5Zbvt30YRw=="],
 
