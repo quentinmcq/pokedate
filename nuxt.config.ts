@@ -156,7 +156,9 @@ export default defineNuxtConfig({
   },
 
   $development: {
-    nitro: { publicAssets: [{ dir: GENERATED, baseURL: '/' }] },
+    // Nitro v3 would emulate the Cloudflare preset in dev, through a Miniflare runner that does not support
+    // the Miniflare version Wrangler installs; the plain dev server keeps Nuxt 4's behaviour.
+    nitro: { preset: 'nitro-dev', publicAssets: [{ dir: GENERATED, baseURL: '/' }] },
     vite: { optimizeDeps: { include: ['@vue/devtools-core', '@vue/devtools-kit'] } },
   },
 
