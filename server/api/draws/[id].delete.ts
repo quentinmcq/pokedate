@@ -1,3 +1,5 @@
+import { defineEventHandler } from 'nitro/h3'
+import { getRequestHeader } from 'nuxt/server'
 // The Workers runtime does not hand DELETE bodies to Nitro, so the edit token travels in a header.
 export default defineEventHandler(async (event) => {
   const DB = requireDrawsDatabase(event)
@@ -6,5 +8,5 @@ export default defineEventHandler(async (event) => {
 
   const removedPokemonId = await removeDraw(DB, drawId, editToken)
   if (removedPokemonId) forgetCachedCounters(event, countersOfPokemonDraw(removedPokemonId))
-  return sendNoContent(event)
+  return noContent()
 })

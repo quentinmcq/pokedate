@@ -1,12 +1,14 @@
 import type { DrawsActivity, Locale } from '#shared/types/pokemon'
 import type { D1Database } from '../utils/cloudflareBindings'
+import { defineEventHandler } from 'nitro/h3'
+import { createError } from 'nuxt/server'
 
 const DAYS_IN_WEEK = 7
 const FAVOURITE_MIN_DRAWS = 2
 
 export default defineEventHandler(async (event) => {
   const { DB } = cloudflareBindings(event)
-  if (!DB) throw createError({ statusCode: 503, message: "L'activité du jour est indisponible pour le moment." })
+  if (!DB) throw createError({ status: 503, message: "L'activité du jour est indisponible pour le moment." })
   const locale = requestLocale(event)
   return cachedCounter(event, activityCachePath(locale), () => readActivity(DB, locale))
 })

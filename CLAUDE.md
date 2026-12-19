@@ -1,7 +1,7 @@
 # PokéDate
 
 Le dernier chiffre du jour, du mois et de l'année d'une date donnent le numéro d'un Pokémon (1–1025).
-Nuxt 4 rendu côté serveur sur Cloudflare Workers, Bun, SCSS, Nuxt Icon (Lucide), oxlint, oxfmt, Vitest, Playwright.
+Nuxt 5 (alpha, Nitro v3) rendu côté serveur sur Cloudflare Workers, Bun, SCSS, Nuxt Icon (Lucide), oxlint, oxfmt, Vitest, Playwright.
 
 ## Commandes
 

@@ -2,9 +2,9 @@ import { createHash } from 'node:crypto'
 import { cpSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { ENGLISH_PAGE_PATHS } from './shared/utils/localizedPages'
-import { POKEMON_TYPES } from './shared/utils/pokemon'
-import { GOAL_ICONS } from './shared/utils/pokedexGoals'
+import { ENGLISH_PAGE_PATHS } from './shared/utils/localizedPages.ts'
+import { POKEMON_TYPES } from './shared/utils/pokemon.ts'
+import { GOAL_ICONS } from './shared/utils/pokedexGoals.ts'
 
 const GENERATED = fileURLToPath(new URL('./generated', import.meta.url))
 const SERVICE_WORKER_SOURCE = fileURLToPath(new URL('./service-worker/sw.js', import.meta.url))
@@ -34,6 +34,10 @@ export default defineNuxtConfig({
   components: [{ path: '~/components', pathPrefix: false }],
 
   css: ['~/assets/scss/main.scss'],
+
+  // Nuxt 5 types router paths by default; links here go through localePath() with plain French paths,
+  // which the typed i18n routes reject.
+  experimental: { typedPages: false },
 
   runtimeConfig: {
     public: {
@@ -141,8 +145,10 @@ export default defineNuxtConfig({
   routeRules: {
     '/api/**': { headers: { 'cache-control': 'public, max-age=3600, s-maxage=86400' } },
     '/api/draws': { headers: { 'cache-control': 'no-store' } },
+    // Nitro v3 applies route rule headers after the handler, so the handler's own no-store no longer wins.
+    '/api/draws/**': { headers: { 'cache-control': 'no-store' } },
     '/api/activity': { headers: { 'cache-control': 'public, max-age=60' } },
-    '/api/pokemon/*/reveals': { headers: { 'cache-control': 'public, max-age=60' } },
+    '/api/pokemon/:id/reveals': { headers: { 'cache-control': 'public, max-age=60' } },
     '/sprites/**': {
       headers: { 'cache-control': `public, max-age=${ONE_MONTH}, stale-while-revalidate=${ONE_MONTH}` },
     },
@@ -187,7 +193,13 @@ export default defineNuxtConfig({
         '../test/unit/**/*',
         '../scripts/**/*',
       ],
-      compilerOptions: { types: ['node'], paths: { '#shared': ['../shared'], '#shared/*': ['../shared/*'] } },
+      // Nuxt 5 checks these files as Node ESM; they are run by Vitest, Playwright and Bun, which resolve like bundlers.
+      compilerOptions: {
+        module: 'preserve',
+        moduleResolution: 'bundler',
+        types: ['node'],
+        paths: { '#shared': ['../shared'], '#shared/*': ['../shared/*'] },
+      },
     },
   },
 

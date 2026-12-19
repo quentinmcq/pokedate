@@ -1,10 +1,11 @@
-import type { H3Event } from 'h3'
+import type { H3Event } from 'nitro/h3'
 import type { ShareImageComposition } from './shareImageComposer'
+import { getRequestHeader, getRequestIP, getRequestURL, sendRedirect } from 'nuxt/server'
 
 const ONE_WEEK = 60 * 60 * 24 * 7
 
 function redirectToFallback(event: H3Event, fallbackPath: string) {
-  setResponseHeader(event, 'cache-control', 'no-store')
+  event.res.headers.set('cache-control', 'no-store')
   return sendRedirect(event, fallbackPath, 302)
 }
 

@@ -1,6 +1,6 @@
 import type { Message } from './messages'
 import type { CalendarDate, DateFieldValue } from '../types/pokemon'
-import { padNumber } from './pokemon'
+import { padNumber } from './pokemon.ts'
 
 const lastDigit = (value: number) => value % 10
 

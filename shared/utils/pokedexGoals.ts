@@ -1,6 +1,6 @@
 import type { PokedexEntry } from '../types/pokemon'
-import { LAST_DATE_POKEMON_ID } from './date'
-import { GENERATIONS, POKEMON_COUNT, TYPE_KEYS } from './pokemon'
+import { LAST_DATE_POKEMON_ID } from './date.ts'
+import { GENERATIONS, POKEMON_COUNT, TYPE_KEYS } from './pokemon.ts'
 
 export interface CaughtPokemon {
   id: number

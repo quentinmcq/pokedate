@@ -1,5 +1,6 @@
-import type { H3Event } from 'h3'
+import type { H3Event } from 'nitro/h3'
 import type { Locale } from '#shared/types/pokemon'
+import { getRequestURL } from 'nuxt/server'
 
 interface EdgeCache {
   match: (request: Request) => Promise<Response | undefined>

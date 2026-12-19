@@ -1,3 +1,5 @@
+import { defineTask } from 'nitro/task'
+
 // A free Worker makes 50 requests at most per run: the cron runs every 10 minutes, each run reminds a few.
 const REMINDERS_PER_RUN = 40
 
