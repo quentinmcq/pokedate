@@ -179,7 +179,7 @@ usePageSeo({
           <dd>{{ record.fewestAttempts ? `${record.fewestAttempts}/${QUIZ_MAX_ATTEMPTS}` : '–' }}</dd>
         </div>
       </dl>
-      <div class="actions">
+      <div class="quiz__actions">
         <button class="btn btn--primary" type="button" @click="shareResult">
           <Icon name="lucide:share-2" aria-hidden="true" /> {{ t('quiz.share') }}
         </button>
@@ -187,17 +187,19 @@ usePageSeo({
           {{ t('quiz.seePokemon', { name: answer.name }) }}
         </NuxtLinkLocale>
       </div>
-      <p class="field-hint">{{ t('quiz.comeBack') }}</p>
-      <button
-        v-if="reminder.isAvailable.value"
-        :class="reminder.isOn.value ? 'text-link' : 'btn btn--ghost'"
-        type="button"
-        :disabled="reminder.isBusy.value"
-        @click="toggleReminder"
-      >
-        <Icon :name="reminder.isOn.value ? 'lucide:bell-off' : 'lucide:bell-ring'" aria-hidden="true" />
-        {{ t(reminder.isOn.value ? 'quiz.stopReminder' : 'quiz.remindMe') }}
-      </button>
+      <div class="quiz__next">
+        <p>{{ t('quiz.comeBack') }}</p>
+        <button
+          v-if="reminder.isAvailable.value"
+          :class="reminder.isOn.value ? 'text-link' : 'btn btn--ghost btn--sm'"
+          type="button"
+          :disabled="reminder.isBusy.value"
+          @click="toggleReminder"
+        >
+          <Icon :name="reminder.isOn.value ? 'lucide:bell-off' : 'lucide:bell-ring'" aria-hidden="true" />
+          {{ t(reminder.isOn.value ? 'quiz.stopReminder' : 'quiz.remindMe') }}
+        </button>
+      </div>
     </section>
 
     <div v-else-if="isLoaded && entries" class="quiz__play">
