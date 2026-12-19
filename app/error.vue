@@ -2,7 +2,7 @@
 import type { NuxtError } from '#app'
 
 const props = defineProps<{ error: NuxtError }>()
-const notFound = computed(() => props.error.statusCode === 404)
+const notFound = computed(() => props.error.status === 404)
 const { t } = useLocaleTools()
 const localePath = useLocalePath()
 

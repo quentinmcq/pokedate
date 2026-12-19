@@ -16,7 +16,7 @@ const trackEvent = useTrackEvent()
 resetAccent()
 
 const birthday = parseBirthdaySlug(route.params.slug)
-if (!birthday) throw createError({ statusCode: 404, message: t('birthday.notFound'), fatal: import.meta.client })
+if (!birthday) throw createError({ status: 404, message: t('birthday.notFound'), fatal: import.meta.client })
 
 const canonicalPath = birthdayLink(birthday)
 if (route.path !== canonicalPath) await navigateTo({ path: canonicalPath, query: route.query }, { redirectCode: 301 })

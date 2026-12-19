@@ -16,7 +16,7 @@ const pokemonIdFromSlug = (slug: unknown) => {
 
 const { data } = await usePokemonDetail(pokemonIdFromSlug(route.params.slug))
 const pokemon = data.value
-if (!pokemon) throw createError({ statusCode: 404, message: t('pokemonPage.notFound'), fatal: import.meta.client })
+if (!pokemon) throw createError({ status: 404, message: t('pokemonPage.notFound'), fatal: import.meta.client })
 
 const canonicalPath = localePath(pokemonPath(pokemon))
 if (route.path !== canonicalPath) await navigateTo({ path: canonicalPath, query: route.query }, { redirectCode: 301 })
