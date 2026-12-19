@@ -47,7 +47,7 @@ au plus, purgés chaque nuit. Nouvelle migration dans `migrations/` : l'applique
 
 ## Stack
 
-Nuxt 4 en SSR sur Cloudflare Workers · Bun · SCSS · Nuxt Icon (Lucide) · nuxt-security · oxlint / oxfmt ·
+Nuxt 5 en SSR sur Cloudflare Workers · Bun · SCSS · Nuxt Icon (Lucide) · oxlint / oxfmt ·
 Vitest / Playwright · Lefthook · Renovate.
 
 ## Structure

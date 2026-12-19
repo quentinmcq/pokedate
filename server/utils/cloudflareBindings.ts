@@ -1,4 +1,4 @@
-import type { H3Event } from 'h3'
+import type { H3Event } from 'nitro/h3'
 import type { ImagesBinding } from './shareImageComposer'
 
 export interface D1PreparedStatement {
@@ -37,4 +37,5 @@ type ContextWithCloudflare = { cloudflare?: { env?: PokedateBindings } }
 export const bindingsFromContext = (context: unknown): PokedateBindings =>
   (context as ContextWithCloudflare | undefined)?.cloudflare?.env ?? {}
 
-export const cloudflareBindings = (event: H3Event) => bindingsFromContext(event.context)
+// Nitro v3 hands the Worker env to requests on event.req.runtime, and to scheduled tasks on their context.
+export const cloudflareBindings = (event: H3Event) => bindingsFromContext(event.req.runtime)

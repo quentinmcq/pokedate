@@ -18,7 +18,7 @@
     {
       "description": "Nuxt, Vue and their modules are released together",
       "groupName": "nuxt and vue",
-      "matchPackageNames": ["nuxt", "@nuxt/**", "nuxt-security", "vue", "vue-router", "@vue/**", "@unhead/**"]
+      "matchPackageNames": ["nuxt", "@nuxt/**", "nitro", "vue", "vue-router", "@vue/**", "@unhead/**"]
     },
     {
       "description": "Nuxt does not accept Vue 3.6 yet: it would install a second copy of Vue",

@@ -1,4 +1,6 @@
 import type { Locale } from '#shared/types/pokemon'
+import { defineEventHandler } from 'nitro/h3'
+import { useRuntimeConfig } from 'nuxt/server'
 
 interface SitemapPage {
   paths: Record<Locale, string>
@@ -11,7 +13,7 @@ const staticPage = (frenchPath: string, priority: string): SitemapPage => ({
 })
 
 export default defineEventHandler((event) => {
-  const { siteUrl } = useRuntimeConfig(event).public
+  const { siteUrl } = useRuntimeConfig().public
   const absoluteUrl = (path: string) => new URL(path, siteUrl).href
   const englishEntries = listPokedexEntries('en')
 
@@ -41,10 +43,8 @@ export default defineEventHandler((event) => {
       `<xhtml:link rel="alternate" hreflang="x-default" href="${absoluteUrl(page.paths[DEFAULT_LOCALE])}"/>`,
     ].join('')
 
-  setResponseHeaders(event, {
-    'content-type': 'application/xml; charset=utf-8',
-    'cache-control': 'public, max-age=86400',
-  })
+  event.res.headers.set('content-type', 'application/xml; charset=utf-8')
+  event.res.headers.set('cache-control', 'public, max-age=86400')
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${pages
