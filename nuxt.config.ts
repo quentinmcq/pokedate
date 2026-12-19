@@ -29,7 +29,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-10-17',
   devtools: { enabled: true },
 
-  modules: ['@nuxt/fonts', '@nuxt/icon', '@nuxtjs/i18n', 'nuxt-security'],
+  modules: ['@nuxt/fonts', '@nuxt/icon', '@nuxtjs/i18n'],
 
   components: [{ path: '~/components', pathPrefix: false }],
 
@@ -98,51 +98,20 @@ export default defineNuxtConfig({
     },
   },
 
-  security: {
-    nonce: true,
-    sri: true,
-    removeLoggers: false,
-    // The in-memory limiter is per isolate on Workers: rate limiting belongs to Cloudflare.
-    rateLimiter: false,
-    // Nothing reads the site or its API from another origin: no Access-Control-Allow-Origin header.
-    corsHandler: false,
-    // Vue already escapes rendered text; the validator would reject legitimate player names.
-    xssValidator: false,
-    headers: {
-      contentSecurityPolicy: {
-        'default-src': ["'self'"],
-        'base-uri': ["'none'"],
-        'connect-src': ["'self'", 'https://cloudflareinsights.com'],
-        'worker-src': ["'self'"],
-        'font-src': ["'self'"],
-        'form-action': ["'self'"],
-        'frame-ancestors': ["'none'"],
-        'img-src': ["'self'", 'data:'],
-        'media-src': ["'self'"],
-        'object-src': ["'none'"],
-        'script-src': ["'self'", 'https://static.cloudflareinsights.com', "'strict-dynamic'", "'nonce-{{nonce}}'"],
-        'script-src-attr': ["'none'"],
-        // <style> tags carry the nonce; only style attributes (page accent, Vue bindings) stay inline.
-        'style-src': ["'self'", "'nonce-{{nonce}}'"],
-        'style-src-attr': ["'unsafe-inline'"],
-        'upgrade-insecure-requests': true,
-      },
-      crossOriginEmbedderPolicy: false,
-      referrerPolicy: 'strict-origin-when-cross-origin',
-      strictTransportSecurity: { maxAge: 31536000, includeSubdomains: true },
-      permissionsPolicy: {
-        camera: [],
-        microphone: [],
-        geolocation: [],
-        payment: [],
-        usb: [],
-        'display-capture': [],
-        fullscreen: [],
+  routeRules: {
+    // Every response, static files included (the Cloudflare preset writes these rules to _headers). Documents
+    // also get the CSP and the headers of server/plugins/contentSecurityPolicy.ts.
+    '/**': {
+      headers: {
+        'strict-transport-security': 'max-age=31536000; includeSubDomains',
+        'referrer-policy': 'strict-origin-when-cross-origin',
+        'x-content-type-options': 'nosniff',
+        'x-frame-options': 'SAMEORIGIN',
+        'x-download-options': 'noopen',
+        'x-permitted-cross-domain-policies': 'none',
+        'x-xss-protection': '0',
       },
     },
-  },
-
-  routeRules: {
     '/api/**': { headers: { 'cache-control': 'public, max-age=3600, s-maxage=86400' } },
     '/api/draws': { headers: { 'cache-control': 'no-store' } },
     // Nitro v3 applies route rule headers after the handler, so the handler's own no-store no longer wins.
@@ -163,15 +132,6 @@ export default defineNuxtConfig({
   },
 
   hooks: {
-    // nuxt-security registers these handlers even when disabled; dropping them keeps the xss
-    // library and three no-op middlewares out of the Worker.
-    'nitro:config'(nitroConfig) {
-      const disabledSecurityHandlers =
-        /nuxt-security\/dist\/runtime\/server\/middleware\/(xssValidator|rateLimiter|corsHandler)/
-      nitroConfig.handlers = nitroConfig.handlers?.filter(
-        (handler) => !disabledSecurityHandlers.test(handler?.handler ?? ''),
-      )
-    },
     // generated/ holds 6,000+ files: copying it after the Worker is compiled keeps Nitro from
     // inlining their manifest in the bundle. hook() adds to the Cloudflare preset's own
     // 'compiled' hook (which writes _headers) instead of replacing it.

@@ -51,6 +51,9 @@ Nuxt 5 (alpha, Nitro v3) rendu côté serveur sur Cloudflare Workers, Bun, SCSS,
 - Confidentialité : jamais de date de naissance dans un lien partagé, une URL de résultat de duel ou un journal.
   Le serveur n'enregistre que les tirages publiés (pseudo, Pokémon, heure) dans D1, 7 jours au plus : ajoutés
   automatiquement depuis l'accueil, retirables et désactivables depuis la fiche (clé de modification gardée dans le navigateur).
+- En-têtes de sécurité sans module : communs à toutes les réponses dans `routeRules['/**']` (`nuxt.config.ts`), CSP à
+  nonce et en-têtes des documents dans `server/utils/contentSecurityPolicy.ts`. Toute nouvelle origine externe
+  (script, API, image) s'ajoute à la CSP.
 - Vue reste en 3.5.x tant que Nuxt n'accepte pas Vue 3.6 (sinon deux copies de Vue sont installées).
 - Rappel du Qui est-ce ? du jour (`useDailyReminder`, `server/api/reminder*`, tâche `reminders:send` toutes les
   10 minutes, table D1 `reminders`) : notification Web Push le lendemain, à l'heure où le joueur l'a demandée ou a
